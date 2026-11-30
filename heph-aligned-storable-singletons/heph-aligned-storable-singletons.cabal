@@ -58,12 +58,10 @@ test-suite heph-aligned-storable-singletons-test
       tasty-discover:tasty-discover
   build-depends:
       base >=4.20 && <5
-    , half >=0.3 && <0.5
     , heph-aligned-storable ==0.2.*
     , heph-aligned-storable-singletons
     , heph-aligned-storable-testlib ==0.1.*
     , singletons ==3.0.*
     , tasty >=1.4.1 && <1.6
     , tasty-discover >=4.2.1 && <6
-    , tasty-inspection-testing >=0.1 && <0.3
   default-language: Haskell2010

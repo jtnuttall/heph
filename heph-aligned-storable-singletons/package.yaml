@@ -20,7 +20,7 @@ homepage: https://github.com/jtnuttall/heph/tree/main/heph-aligned-storable-sing
 
 dependencies:
   - base >= 4.20 && < 5
-  - heph-aligned-storable >= 0.2 && < 0.3
+  - heph-aligned-storable ^>= 0.2
   - singletons ^>= 3.0
 
 ghc-options:
@@ -51,10 +51,8 @@ tests:
       - -Wno-orphans
     dependencies:
       - heph-aligned-storable-singletons
-      - heph-aligned-storable-testlib >= 0.1 && < 0.2
-      - half >= 0.3 && < 0.5
+      - heph-aligned-storable-testlib ^>= 0.1
       - tasty >= 1.4.1 && < 1.6
       - tasty-discover >= 4.2.1 && < 6
-      - tasty-inspection-testing >= 0.1 && < 0.3
     build-tools:
       - tasty-discover
