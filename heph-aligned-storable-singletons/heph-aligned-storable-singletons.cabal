@@ -13,7 +13,7 @@ homepage:       https://github.com/jtnuttall/heph/tree/main/heph-aligned-storabl
 bug-reports:    https://github.com/jtnuttall/heph/issues
 author:         Jeremy Nuttall
 maintainer:     jeremy@jeremy-nuttall.com
-copyright:      2025 Jeremy Nuttall
+copyright:      2026 Jeremy Nuttall
 license:        BSD-3-Clause
 license-file:   LICENSE
 build-type:     Simple
@@ -36,32 +36,38 @@ library
       Paths_heph_aligned_storable_singletons
   hs-source-dirs:
       src
-  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  default-extensions:
+      BlockArguments
+  ghc-options: -Wall -Wcompat -Werror -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
   build-depends:
-      base >=4.20 && <5
+      base >=4.20 && <4.24
     , heph-aligned-storable ==0.2.*
-    , singletons ==3.0.*
+    , singletons >=3 && <3.1
     , template-haskell >=2.22 && <2.25
-  default-language: Haskell2010
+  default-language: GHC2024
 
 test-suite heph-aligned-storable-singletons-test
   type: exitcode-stdio-1.0
   main-is: Driver.hs
   other-modules:
+      Foreign.GPU.Storable.Aligned.SingletonsSpec
       Paths_heph_aligned_storable_singletons
   autogen-modules:
       Paths_heph_aligned_storable_singletons
   hs-source-dirs:
       test
-  ghc-options: -Wall -Wcompat -threaded -rtsopts -with-rtsopts=-N -Wno-orphans
+  default-extensions:
+      BlockArguments
+  ghc-options: -Wall -Wcompat -Werror -threaded -rtsopts -with-rtsopts=-N -Wno-orphans
   build-tool-depends:
       tasty-discover:tasty-discover
   build-depends:
-      base >=4.20 && <5
+      base >=4.20 && <4.24
     , heph-aligned-storable ==0.2.*
     , heph-aligned-storable-singletons
     , heph-aligned-storable-testlib ==0.1.*
-    , singletons ==3.0.*
+    , singletons >=3 && <3.1
     , tasty >=1.4.1 && <1.6
     , tasty-discover >=4.2.1 && <6
-  default-language: Haskell2010
+    , tasty-hunit ==0.10.*
+  default-language: GHC2024

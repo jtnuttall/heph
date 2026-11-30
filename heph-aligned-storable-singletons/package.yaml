@@ -4,7 +4,7 @@ github: "jtnuttall/heph"
 license: BSD-3-Clause
 author: "Jeremy Nuttall"
 maintainer: "jeremy@jeremy-nuttall.com"
-copyright: "2025 Jeremy Nuttall"
+copyright: "2026 Jeremy Nuttall"
 tested-with: GHC == 9.14.1 || == 9.12.4 || == 9.10.3
 
 extra-doc-files:
@@ -18,14 +18,20 @@ description: Please see the README on GitHub at
   <https://github.com/jtnuttall/heph/tree/main/heph-aligned-storable-singletons#readme>
 homepage: https://github.com/jtnuttall/heph/tree/main/heph-aligned-storable-singletons#readme
 
+language: GHC2024
+
+default-extensions:
+  - BlockArguments
+
 dependencies:
-  - base >= 4.20 && < 5
+  - base >= 4.20 && < 4.24
   - heph-aligned-storable ^>= 0.2
-  - singletons ^>= 3.0
+  - singletons ^>= 3
 
 ghc-options:
   - -Wall
   - -Wcompat
+  - -Werror
 
 library:
   source-dirs: src
@@ -54,5 +60,6 @@ tests:
       - heph-aligned-storable-testlib ^>= 0.1
       - tasty >= 1.4.1 && < 1.6
       - tasty-discover >= 4.2.1 && < 6
+      - tasty-hunit ^>= 0.10
     build-tools:
       - tasty-discover

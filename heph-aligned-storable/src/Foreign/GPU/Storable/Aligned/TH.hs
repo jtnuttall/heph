@@ -116,7 +116,8 @@ dimInt = \case
 dims :: [Dim]
 dims = [minBound .. maxBound]
 
--- | A value made of 'compositeDim' equally strided components of type
+-- |
+-- A value made of 'compositeDim' equally strided components of type
 -- 'compositeElement'.
 --
 -- For a vector the components are scalars. For a matrix they are the vectors
@@ -196,28 +197,6 @@ deriveFixed layout t (Fixed s a) =
 --   alignment.
 -- * Components are read and written one at a time, each the component's
 --   alignment after the previous one, in every layout.
---
--- For
---
--- > deriveVector Std140 $
--- >   Composite [t| V3 Float |] [t| Float |] Three [| V3 |] (conEliminate 'V3 Three)
---
--- the generated instance is (with an @INLINE@ pragma on every method)
---
--- > instance AlignedStorable Std140 (V3 Float) where
--- >   packedAlignedSizeOf _ _ = 3 * alignedSizeOf (Proxy :: Proxy Std140) (Proxy :: Proxy Float)
--- >   alignedSizeOf _ _ = 3 * alignedSizeOf (Proxy :: Proxy Std140) (Proxy :: Proxy Float)
--- >   alignedAlignment _ _ = 4 * alignedAlignment (Proxy :: Proxy Std140) (Proxy :: Proxy Float)
--- >   alignedPeek =
--- >     peekStrided3
--- >       (V3 :: Float -> Float -> Float -> V3 Float)
--- >       (alignedAlignment (Proxy :: Proxy Std140) (Proxy :: Proxy Float))
--- >   alignedPoke =
--- >     pokeStrided3
--- >       ( (\(V3 x1 x2 x3) k -> k x1 x2 x3)
--- >           :: V3 Float -> (Float -> Float -> Float -> IO ()) -> IO ()
--- >       )
--- >       (alignedAlignment (Proxy :: Proxy Std140) (Proxy :: Proxy Float))
 deriveVector :: MemoryLayout -> Composite -> Q [Dec]
 deriveVector layout c =
   let l = layoutType layout
@@ -259,29 +238,6 @@ deriveVector layout c =
 -- * Alignment: the vector's alignment, rounded up by 'alignBlock'.
 --
 -- The same body is used in every layout.
---
--- For
---
--- > deriveMatrix Std430 $
--- >   Composite [t| V2 (V3 Double) |] [t| V3 Double |] Two [| V2 |] (conEliminate 'V2 Two)
---
--- the generated instance is (with an @INLINE@ pragma on every method)
---
--- > instance AlignedStorable Std430 (V2 (V3 Double)) where
--- >   packedAlignedSizeOf _ _ =
--- >     2 * rowStride (Proxy :: Proxy Std430) (Proxy :: Proxy (V3 Double))
--- >   alignedSizeOf = packedAlignedSizeOf
--- >   alignedAlignment l _ = alignBlock l (alignedAlignment l (Proxy :: Proxy (V3 Double)))
--- >   alignedPeek =
--- >     peekStrided2
--- >       (V2 :: V3 Double -> V3 Double -> V2 (V3 Double))
--- >       (rowStride (Proxy :: Proxy Std430) (Proxy :: Proxy (V3 Double)))
--- >   alignedPoke =
--- >     pokeStrided2
--- >       ( (\(V2 x1 x2) k -> k x1 x2)
--- >           :: V2 (V3 Double) -> (V3 Double -> V3 Double -> IO ()) -> IO ()
--- >       )
--- >       (rowStride (Proxy :: Proxy Std430) (Proxy :: Proxy (V3 Double)))
 deriveMatrix :: MemoryLayout -> Composite -> Q [Dec]
 deriveMatrix layout c =
   let l = layoutType layout
@@ -309,16 +265,6 @@ deriveMatrix layout c =
 -- Values are converted with 'Data.Coerce.coerce', so the newtype's constructor
 -- must be in scope at the splice. (Deriving via the wrapped type is not
 -- possible because t'AlignedPtr' is nominal in its type argument.)
---
--- @deriveNewtype Std140 [t| Transform |] [t| Mat4 |]@ generates (with an
--- @INLINE@ pragma on every method)
---
--- > instance AlignedStorable Std140 Transform where
--- >   packedAlignedSizeOf _ _ = packedAlignedSizeOf (Proxy :: Proxy Std140) (Proxy :: Proxy Mat4)
--- >   alignedSizeOf _ _ = alignedSizeOf (Proxy :: Proxy Std140) (Proxy :: Proxy Mat4)
--- >   alignedAlignment _ _ = alignedAlignment (Proxy :: Proxy Std140) (Proxy :: Proxy Mat4)
--- >   alignedPeek = peekCoerce (Proxy :: Proxy Mat4)
--- >   alignedPoke = pokeCoerce (Proxy :: Proxy Mat4)
 deriveNewtype :: MemoryLayout -> Q Type -> Q Type -> Q [Dec]
 deriveNewtype layout t u =
   let l = layoutType layout
